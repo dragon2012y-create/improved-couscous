@@ -61,7 +61,7 @@ Library.MakeDraggable = function() end
 local Window = Library:CreateWindow({
     Title = "DRAGON HUB",
     Center = true,
-    AutoShow = true,
+    AutoShow = false,   -- ไม่โชว์ UI ตอนรัน ต้องเรียกเอง (แตะ 3 นิ้ว 2 ครั้ง)
     TabPadding = 8,
     MenuFadeTime = 0.2,
 })
@@ -167,19 +167,19 @@ local EspBox      = Tabs.Visuals:AddLeftTabbox()
 local EnemyESP    = EspBox:AddTab("อีเอสพีศัตรู")
 local ESPSettings = EspBox:AddTab("การตั้งค่าอีเอสพี")
 
-EnemyESP:AddToggle("Nametags", { Text = "ป้ายชื่อ", Default = true })
+EnemyESP:AddToggle("Nametags", { Text = "ป้ายชื่อ", Default = false })
     :AddColorPicker("NametagsColor", { Default = Color3.fromRGB(255, 255, 255), Title = "ป้ายชื่อ" })
 
-EnemyESP:AddToggle("DisplayDistance", { Text = "แสดงระยะทาง", Default = true })
+EnemyESP:AddToggle("DisplayDistance", { Text = "แสดงระยะทาง", Default = false })
 
-EnemyESP:AddToggle("Boxes", { Text = "กล่อง", Default = true })
+EnemyESP:AddToggle("Boxes", { Text = "กล่อง", Default = false })
     :AddColorPicker("BoxesColor", { Default = Color3.fromRGB(255, 255, 255), Title = "กล่อง" })
     :AddColorPicker("BoxesOutline", { Default = Color3.fromRGB(255, 255, 255), Title = "ขอบกล่อง" })
 
-EnemyESP:AddToggle("Healthbars", { Text = "แถบสุขภาพ", Default = true })
+EnemyESP:AddToggle("Healthbars", { Text = "แถบสุขภาพ", Default = false })
     :AddColorPicker("HealthbarsColor", { Default = Color3.fromRGB(140, 170, 255), Title = "แถบสุขภาพ" })
 
-EnemyESP:AddToggle("OffscreenArrows", { Text = "ลูกศรนอกจอ", Default = true })
+EnemyESP:AddToggle("OffscreenArrows", { Text = "ลูกศรนอกจอ", Default = false })
     :AddColorPicker("OffscreenArrowsColor", { Default = Color3.fromRGB(255, 0, 255), Title = "ลูกศรนอกจอ" })
 
 --------------------------------------------------
@@ -189,19 +189,19 @@ local ChamsBox = Tabs.Visuals:AddLeftTabbox()
 local LocalTab = ChamsBox:AddTab("ท้องถิ่น")
 local EnemyTab = ChamsBox:AddTab("ศัตรู")
 
-LocalTab:AddToggle("GunChams", { Text = "กัน ชัมส์", Default = true })
+LocalTab:AddToggle("GunChams", { Text = "กัน ชัมส์", Default = false })
     :AddColorPicker("GunChamsColor", { Default = Color3.fromRGB(110, 40, 255), Title = "กัน ชัมส์" })
 LocalTab:AddSlider("GunChamsTransparency", {
     Text = "ความโปร่งใสของ Gun Chams", Default = 33, Min = 0, Max = 100, Rounding = 0, Suffix = "%",
 })
 
-LocalTab:AddToggle("HandChams", { Text = "จามมือ", Default = true })
+LocalTab:AddToggle("HandChams", { Text = "จามมือ", Default = false })
     :AddColorPicker("HandChamsColor", { Default = Color3.fromRGB(80, 30, 255), Title = "จามมือ" })
 LocalTab:AddSlider("HandChamsTransparency", {
     Text = "ความโปร่งใสของ Hand Chams", Default = 33, Min = 0, Max = 100, Rounding = 0, Suffix = "%",
 })
 
-LocalTab:AddToggle("VisualizeLocalPlayer", { Text = "เห็นภาพ LocalPlayer", Default = true })
+LocalTab:AddToggle("VisualizeLocalPlayer", { Text = "เห็นภาพ LocalPlayer", Default = false })
     :AddColorPicker("VisualizeLocalPlayerColor", { Default = Color3.fromRGB(80, 30, 255), Title = "LocalPlayer" })
 LocalTab:AddSlider("LocalPlayerTransparency", {
     Text = "ความโปร่งใสของ LocalPlayer", Default = 78, Min = 0, Max = 100, Rounding = 0, Suffix = "%",
@@ -223,9 +223,9 @@ LocalTab:AddSlider("CharacterModelTransparency", {
 --------------------------------------------------
 local Crosshair = Tabs.Visuals:AddRightGroupbox("ครอสแฮร์")
 
-Crosshair:AddToggle("EnableCrosshair", { Text = "เปิดใช้งาน Crosshair", Default = true })
+Crosshair:AddToggle("EnableCrosshair", { Text = "เปิดใช้งาน Crosshair", Default = false })
     :AddColorPicker("CrosshairColor", { Default = Color3.fromRGB(140, 0, 255), Title = "Crosshair" })
-Crosshair:AddToggle("AttachToMouse", { Text = "แนบไปกับเมาส์", Default = true })
+Crosshair:AddToggle("AttachToMouse", { Text = "แนบไปกับเมาส์", Default = false })
 Crosshair:AddToggle("ShowCrosshairDot", { Text = "แสดงจุดเล็ง", Default = false })
 Crosshair:AddSlider("CrosshairSize", {
     Text = "ขนาดเป้าเล็ง", Default = 7, Min = 0, Max = 100, Rounding = 0, Suffix = "px",
@@ -241,7 +241,7 @@ local WorldBox  = Tabs.Visuals:AddRightTabbox()
 local RenderTab = WorldBox:AddTab("เรนเดอร์")
 local WorldTab  = WorldBox:AddTab("โลก")
 
-RenderTab:AddToggle("ColorCorrection", { Text = "การแก้ไขสี", Default = true })
+RenderTab:AddToggle("ColorCorrection", { Text = "การแก้ไขสี", Default = false })
     :AddColorPicker("ColorCorrectionColor", { Default = Color3.fromRGB(170, 150, 220), Title = "การแก้ไขสี" })
 RenderTab:AddSlider("Brightness", {
     Text = "ความสว่าง", Default = 0, Min = 0, Max = 100, Rounding = 0, Suffix = "%",
